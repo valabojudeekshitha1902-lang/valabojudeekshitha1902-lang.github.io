@@ -1,0 +1,407 @@
+/* =========================================================
+   ===== RESET & GLOBAL =====
+   ========================================================= */
+* html {
+  scroll-behavior: smooth;
+}
+ 
+body {
+  background-color: #0d0d0d;
+  color: #fff;
+  overflow-x: hidden;
+}
+/* =========================================================
+   ===== icons =====
+   ========================================================= */
+.social-icons i {
+  font-size: 32px;  /* increase size */
+}
+.github-icon i {
+  font-size: 40px;
+  opacity: 0.7;             /* soft look initially */
+  transition: opacity 0.3s ease, color 0.3s ease; 
+  cursor: pointer;
+  color: #a6a1ae;              /* default icon color */
+}
+
+.github-icon i:hover {
+   transform: scale(1.1);           /* slight zoom effect */         
+  color: #00bfff;              /* change color smoothly */
+}
+.github-icon i:active {
+  transform: scale(0.95);          /* button press effect */
+
+}
+
+.linkedin-icon i {
+  font-size: 40px;
+  color: #eff5f9;                  /* LinkedIn official blue */
+  transition: color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.linkedin-icon i:hover {
+  color: #00bfff;                  /* lighter glowing blue */
+  transform: scale(1.1);           /* slight zoom effect */
+}
+
+.linkedin-icon i:active {
+  transform: scale(0.95);          /* button press effect */
+}
+/* =========================================================
+   ===== NAVBAR =====
+   ========================================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  padding: 20px 80px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00bfff;
+}
+
+/* =========================================================
+   ===== HERO SECTION =====
+   ========================================================= */
+.hero {
+  height: calc(100vh - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0d0d0d;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  max-width: 1100px;
+  gap: 80px;
+}
+
+/* ===== Text Section ===== */
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.highlight {
+  color: #00bfff;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin: 10px 0 25px;
+}
+
+.link {
+  text-decoration: none;
+  color: #e3dfe8;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.link:hover {
+  color: #8bd5ee;
+}
+
+/* ===== Image Section ===== */
+.hero-img img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 4px solid #00bfff;
+  box-shadow: 0 0 30px #00bfff;
+  transition: 0.4s;
+}
+
+.hero-img img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px #00bfff;
+}
+
+/* ===== Animation ===== */
+.hero-text, .hero-img {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.hero-img {
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-img img {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* =========================================================
+   ===== SKILLS SECTION =====
+   ========================================================= */
+.skill-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+}
+
+.skill-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://static.vecteezy.com/system/resources/previews/033/501/763/non_2x/laptop-with-blue-smoke-on-a-black-background-ai-generated-free-photo.jpeg') center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: -1;
+}
+.skill-section h2 {
+  font-size: 2.2rem;
+  color: #00ff66; 
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 25px;
+  width: 280px;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* =========================================================
+   ===== PROJECTS SECTION =====
+   ========================================================= */
+.projects-section {
+  position: relative;
+  min-height: 100vh;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+}
+
+.projects-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://hgwconsult.com.au/wp-content/uploads/2023/10/Tech-Titans-How-Tech-Companies-Fuel-Global-Economic-Growth.jpg') center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: -1;
+}
+.projects-section h2 {
+  font-size: 2.2rem;
+  color: #00ff66; 
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 320px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  transition: transform 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.project-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #ffd700; /* bright yellow */
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.project-link:hover {
+  color: #fff200; /* lighter yellow when hovered */
+  text-shadow: 0 0 10px #ffd700;
+}
+
+ /*   ========================================================= */
+/* ===== Resume Section ===== */
+/*   ========================================================= */
+.resume-section {
+  text-align: center;
+  padding: 100px 20px;
+  background: #0d0d0d;
+  color: #fff;
+}
+
+.pdf-viewer {
+  width: 80%;
+  max-width: 900px;
+  height: 600px;
+  margin: 30px auto;
+  border: 2px solid #0072ff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 114, 255, 0.3);
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+/* =========================================================
+   ===== CONTACT SECTION =====
+   ========================================================= */
+.contact-section {
+  position: relative;
+  min-height: 100vh;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+}
+
+.contact-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://img.freepik.com/free-photo/vintage-pink-telephone-composition_23-2148913955.jpg') center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: -1;
+}
+.contact-section h2 {
+  font-size: 2.2rem;
+  color: #00bfff; 
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+form {
+  max-width: 500px;
+  margin: 60px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #00bfff;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #23a6d5;
+}
+
+/* =========================================================
+   ===== FOOTER =====
+   ========================================================= */
+footer {
+  background: #000;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
